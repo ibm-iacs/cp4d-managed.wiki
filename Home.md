@@ -228,3 +228,98 @@ success Writing page-data.json files to public directory - 0.367s - 3/44 119.80/
 
 
 ### STEP 3
+Push the code to Git Repo
+<pre>
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$ git remote add origin https://github.com/ibm-iacs/cp4d-managed.git
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$ git branch -M main
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$ git push -u origin main
+Enumerating objects: 137, done.
+Counting objects: 100% (137/137), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (126/126), done.
+Writing objects: 100% (137/137), 6.98 MiB | 1.05 MiB/s, done.
+Total 137 (delta 8), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (8/8), done.
+To https://github.com/ibm-iacs/cp4d-managed.git
+ * [new branch]      main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$
+</pre>
+
+### STEP 4
+Install the gh-pages package 
+<pre>
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$ npm install gh-pages --save-dev
+npm notice save gh-pages is being moved from dependencies to devDependencies
+npm WARN @reach/router@1.3.4 requires a peer of react@15.x || 16.x || 16.4.0-alpha.0911da3 but none is installed. You must install peer dependencies yourself.
+npm WARN @reach/router@1.3.4 requires a peer of react-dom@15.x || 16.x || 16.4.0-alpha.0911da3 but none is installed. You must install peer dependencies yourself.
+npm WARN acorn-import-assertions@1.8.0 requires a peer of acorn@^8 but none is installed. You must install peer dependencies yourself.
+npm WARN create-react-context@0.3.0 requires a peer of react@^0.14.0 || ^15.0.0 || ^16.0.0 but none is installed. You must install peer dependencies yourself.
+npm WARN eslint-config-react-app@6.0.0 requires a peer of babel-eslint@^10.0.0 but none is installed. You must install peer dependencies yourself.
+npm WARN gatsby-plugin-sass@4.14.0 requires a peer of sass@^1.30.0 but none is installed. You must install peer dependencies yourself.
+npm WARN gatsby-plugin-sass-resources@2.0.0 requires a peer of gatsby@^2.0.0 but none is installed. You must install peer dependencies yourself.
+npm WARN ts-node@9.1.1 requires a peer of typescript@>=2.7 but none is installed. You must install peer dependencies yourself.
+npm WARN tsutils@3.21.0 requires a peer of typescript@>=2.8.0 || >= 3.2.0-dev || >= 3.3.0-dev || >= 3.4.0-dev || >= 3.5.0-dev || >= 3.6.0-dev || >= 3.6.0-beta || >= 3.7.0-dev || >= 3.7.0-beta but none is installed. You must install peer dependencies yourself.
+npm WARN use-media@1.4.0 requires a peer of react@^16.8.1 but none is installed. You must install peer dependencies yourself.
+
++ gh-pages@3.2.3
+updated 1 package and audited 2468 packages in 13.598s
+
+325 packages are looking for funding
+  run `npm fund` for details
+
+found 28 vulnerabilities (16 moderate, 11 high, 1 critical)
+  run `npm audit fix` to fix them, or `npm audit` for details
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$
+
+</pre>
+
+### STEP 5 
+Edit Package.json file
+<pre>
+*** package.json_old	Tue Jan 25 15:20:47 2022
+--- package.json	Tue Jan 25 15:24:48 2022
+***************
+*** 4,9 ****
+--- 4,10 ----
+    "version": "2.1.1",
+    "license": "Apache 2.0",
+    "scripts": {
++     "deploy": "gatsby build --prefix-paths && gh-pages -d public",
+      "dev": "gatsby develop -H 0.0.0.0",
+      "dev:clean": "gatsby clean && gatsby develop -H 0.0.0.0",
+      "build": "gatsby build",
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$
+</pre>
+
+### STEP 5 
+Edit Gatsby config file
+<pre>
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$ diff -c gatsby-config.js_old gatsby-config.js
+*** gatsby-config.js_old	Tue Jan 25 15:26:14 2022
+--- gatsby-config.js	Tue Jan 25 15:28:27 2022
+***************
+*** 4,10 ****
+      description: 'A Gatsby theme for the carbon design system',
+      keywords: 'gatsby,theme,carbon',
+    },
+!   pathPrefix: `/gtc`,
+    plugins: [
+      {
+        resolve: 'gatsby-plugin-manifest',
+--- 4,10 ----
+      description: 'A Gatsby theme for the carbon design system',
+      keywords: 'gatsby,theme,carbon',
+    },
+!   pathPrefix: "/cp4d-managed",
+    plugins: [
+      {
+        resolve: 'gatsby-plugin-manifest',
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$
+</pre>
+
+
+
+
+
+
