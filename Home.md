@@ -319,6 +319,59 @@ mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$
 </pre>
 
 
+### STEP 6
+npm run deploy
+<pre>
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$ npm run deploy
+
+> example@2.1.1 deploy /Users/mohit/Documents/cp4d-managed
+> gatsby build --prefix-paths && gh-pages -d public
+
+warn Plugin gatsby-plugin-sass-resources is not compatible with your gatsby version 3.14.6 - It requires gatsby@^2.0.0
+warn Plugin gatsby-plugin-sass-resources is not compatible with your gatsby version 3.14.6 - It requires gatsby@^2.0.0
+success open and validate gatsby-configs, load plugins - 1.961s
+success onPreInit - 0.007s
+info One or more of your plugins have changed since the last time you ran Gatsby. As
+a precaution, we're deleting your site's cache to ensure there's no stale data.
+success initialize cache - 0.253s
+success copy gatsby files - 0.176s
+success Compiling Gatsby Functions - 0.445s
+success onPreBootstrap - 0.468s
+success createSchemaCustomization - 0.169s
+success Checking for changed pages - 0.001s
+success source and transform nodes - 6.175s
+success building schema - 0.684s
+success createPages - 0.001s
+success createPagesStatefully - 1.815s
+info Total nodes: 258, SitePage nodes: 43 (use --verbose for breakdown)
+success Checking for changed pages - 0.001s
+success Cleaning up stale page-data - 0.004s
+success update schema - 0.108s
+success onPreExtractQueries - 0.001s
+success extract queries from components - 0.423s
+success write out redirect data - 0.002s
+success Build manifest and related icons - 0.419s
+success Build manifest and related icons - 0.359s
+success onPostBootstrap - 0.937s
+info bootstrap finished - 17.775s
+success run static queries - 0.055s - 8/8 144.42/s
+success run page queries - 0.024s - 43/43 1826.37/s
+success write out requires - 0.005s
+success Building production JavaScript and CSS bundles - 104.617s
+success Rewriting compilation hashes - 0.022s
+success Writing page-data.json files to public directory - 0.049s - 43/44 902.46/s
+success Caching JavaScript and CSS webpack compilation - 24.014s
+success Building HTML renderer - 66.140s
+success Building static HTML for pages - 1.385s - 43/43 31.04/s
+success Delete previous page data - 0.003s
+success onPostBuild - 0.002s
+success Caching HTML renderer compilation - 7.261s
+info Done building in 197.387880096 sec
+
+Published
+mohit@Mohits-Mac-Pro:~/Documents/cp4d-managed$
+
+</pre>
 
 
 
